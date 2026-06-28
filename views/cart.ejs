@@ -1,0 +1,10 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+<main class="cart-page">
+  <div class="container">
+    <h1 class="cart-page-title">Your Bag</h1>
+    <p>Your cart contents are shown in the slide-out drawer. <button class="btn btn-primary" id="openCartBtn">Open Bag</button></p>
+  </div>
+</main>
+<%- include('partials/footer') %>
+<script>document.getElementById('openCartBtn').addEventListener('click',()=>document.getElementById('cartToggle').click())</script>

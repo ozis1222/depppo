@@ -1,0 +1,193 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<!-- Size Guide Modal -->
+<div class="modal-overlay" id="sizeModalOverlay"></div>
+<div class="modal" id="sizeModal">
+  <div class="modal-header">
+    <h3>Size Guide</h3>
+    <button class="modal-close" id="sizeModalClose">✕</button>
+  </div>
+  <div class="modal-body">
+    <table class="size-table">
+      <thead>
+        <tr><th>Size</th><th>Bust (cm)</th><th>Waist (cm)</th><th>Hip (cm)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>XS</td><td>80–84</td><td>60–64</td><td>87–91</td></tr>
+        <tr><td>S</td><td>84–88</td><td>64–68</td><td>91–95</td></tr>
+        <tr><td>M</td><td>88–92</td><td>68–72</td><td>95–99</td></tr>
+        <tr><td>L</td><td>92–96</td><td>72–76</td><td>99–103</td></tr>
+        <tr><td>XL</td><td>96–100</td><td>76–80</td><td>103–107</td></tr>
+        <tr><td>XXL</td><td>100–104</td><td>80–84</td><td>107–111</td></tr>
+      </tbody>
+    </table>
+    <p class="size-note">If you're between sizes, we recommend sizing up for a more relaxed fit.</p>
+  </div>
+</div>
+
+<main class="product-page">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a href="/">Home</a>
+      <span>›</span>
+      <a href="/shop?category=<%= product.category %>"><%= product.category.charAt(0).toUpperCase() + product.category.slice(1) %></a>
+      <span>›</span>
+      <span><%= product.name %></span>
+    </nav>
+
+    <div class="product-layout">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="gallery-main">
+          <img src="<%= product.images[0] %>" alt="<%= product.name %>" id="galleryMain" class="gallery-main-img" />
+          <% if (product.isSale) { %><span class="gallery-badge badge-sale">Sale</span><% } %>
+          <% if (product.isNew) { %><span class="gallery-badge badge-new">New</span><% } %>
+        </div>
+        <div class="gallery-thumbs">
+          <% product.images.forEach((img, i) => { %>
+          <button class="gallery-thumb <%= i === 0 ? 'active' : '' %>" data-src="<%= img %>">
+            <img src="<%= img %>" alt="View <%= i+1 %>" loading="lazy" />
+          </button>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-info">
+        <p class="product-info-category"><a href="/shop?category=<%= product.category %>"><%= product.category.charAt(0).toUpperCase() + product.category.slice(1) %></a></p>
+        <h1 class="product-info-name"><%= product.name %></h1>
+        <div class="product-info-price">
+          <% if (product.originalPrice) { %>
+          <span class="price-original">$<%= product.originalPrice %></span>
+          <% } %>
+          <span class="price-current<%= product.isSale ? ' price-sale' : '' %>">$<%= product.price %></span>
+        </div>
+
+        <!-- Color -->
+        <div class="product-option">
+          <div class="option-label">
+            <span>Color:</span>
+            <strong id="selectedColor"><%= product.colors[0] %></strong>
+          </div>
+          <div class="color-swatches">
+            <% const colorMap = {
+              'black': '#1C1C1C', 'ivory': '#FFFFF0', 'dusty-rose': '#C9897A',
+              'camel': '#C19A6B', 'sage': '#8FAF8F', 'navy': '#1B2A4A',
+              'white': '#FFFFFF', 'sand': '#D4B896', 'oatmeal': '#E8DFD0',
+              'charcoal': '#444444', 'terracotta': '#CC6B49', 'champagne': '#F7E7CE',
+              'blush': '#FFB6C1', 'cream': '#FFFDD0', 'slate': '#708090',
+              'cognac': '#9A463D', 'tan': '#D2B48C', 'gold': '#FFD700',
+              'forest-green': '#228B22', 'multi': 'linear-gradient(135deg,#C9897A,#8FAF8F,#C19A6B)',
+              'olive': '#808000', 'tortoise': '#8B6914'
+            } %>
+            <% product.colors.forEach((color, i) => { %>
+            <button class="color-pick <%= i === 0 ? 'active' : '' %>" data-color="<%= color %>"
+              style="background:<%= colorMap[color] || '#ccc' %>;border-color:<%= color === 'white' || color === 'ivory' ? '#ddd' : (colorMap[color] || '#ccc') %>;"
+              title="<%= color %>">
+            </button>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Size -->
+        <div class="product-option">
+          <div class="option-label">
+            <span>Size:</span>
+            <strong id="selectedSize">—</strong>
+            <button class="size-guide-btn" id="sizeGuideBtn">Size Guide</button>
+          </div>
+          <div class="size-buttons">
+            <% product.sizes.forEach(size => { %>
+            <button class="size-btn" data-size="<%= size %>"><%= size %></button>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="product-actions">
+          <button class="btn btn-primary btn-full btn-lg" id="addToCartBtn"
+            data-id="<%= product.id %>"
+            data-name="<%= product.name %>"
+            data-price="<%= product.price %>"
+            data-image="<%= product.images[0] %>">
+            Add to Bag
+          </button>
+          <button class="btn-wishlist-full" id="wishlistBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Save to Wishlist
+          </button>
+        </div>
+
+        <!-- Shipping -->
+        <div class="product-perks">
+          <div class="perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span>Free shipping on orders over $150</span>
+          </div>
+          <div class="perk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Free returns within 30 days</span>
+          </div>
+        </div>
+
+        <!-- Accordion Tabs -->
+        <div class="product-accordion">
+          <div class="accordion-item">
+            <button class="accordion-btn active" data-target="accDesc">Description</button>
+            <div class="accordion-body open" id="accDesc">
+              <p><%= product.description %></p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" data-target="accCare">Care Instructions</button>
+            <div class="accordion-body" id="accCare">
+              <p><%= product.care %></p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-btn" data-target="accShipping">Shipping & Returns</button>
+            <div class="accordion-body" id="accShipping">
+              <p>Standard delivery: 3–5 business days. Express: 1–2 business days. Free returns within 30 days of purchase on unworn, tagged items.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <% if (related.length > 0) { %>
+  <section class="related-section">
+    <div class="container">
+      <h2 class="section-title">You May Also Like</h2>
+      <div class="product-grid">
+        <% related.forEach(p => { %>
+        <article class="product-card">
+          <a href="/product/<%= p.id %>" class="product-card-link">
+            <div class="product-card-img">
+              <img src="<%= p.images[0] %>" alt="<%= p.name %>" loading="lazy" class="img-primary" />
+              <% if (p.images[1]) { %>
+              <img src="<%= p.images[1] %>" alt="<%= p.name %>" loading="lazy" class="img-secondary" />
+              <% } %>
+            </div>
+            <div class="product-card-info">
+              <p class="product-category"><%= p.category %></p>
+              <h3 class="product-name"><%= p.name %></h3>
+              <div class="product-price">
+                <% if (p.originalPrice) { %><span class="price-original">$<%= p.originalPrice %></span><% } %>
+                <span class="price-current<%= p.isSale ? ' price-sale' : '' %>">$<%= p.price %></span>
+              </div>
+            </div>
+          </a>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/product.js"></script>

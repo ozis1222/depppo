@@ -1,0 +1,15 @@
+{
+  "name": "maison-fashion",
+  "version": "1.0.0",
+  "description": "MAISON — Women's fashion e-commerce",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1"
+  }
+}

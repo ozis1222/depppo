@@ -1,0 +1,179 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://picsum.photos/seed/heromaison/1600/900" alt="Hero" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Summer Collection 2026</p>
+      <h1 class="hero-title">Dressed<br/><em>for the moment</em></h1>
+      <p class="hero-sub">Pieces that move with you — from the first light to the last glass.</p>
+      <a href="/shop" class="btn btn-light btn-lg">Explore the Collection</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section categories-section">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+    </div>
+    <div class="categories-grid">
+      <a href="/shop?category=dresses" class="category-card">
+        <div class="category-img-wrap">
+          <img src="https://picsum.photos/seed/catdress/600/750" alt="Dresses" loading="lazy" />
+          <div class="category-overlay"></div>
+        </div>
+        <div class="category-label">
+          <span>Dresses</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <a href="/shop?category=tops" class="category-card">
+        <div class="category-img-wrap">
+          <img src="https://picsum.photos/seed/cattops/600/750" alt="Tops" loading="lazy" />
+          <div class="category-overlay"></div>
+        </div>
+        <div class="category-label">
+          <span>Tops</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <a href="/shop?category=outerwear" class="category-card">
+        <div class="category-img-wrap">
+          <img src="https://picsum.photos/seed/catouter/600/750" alt="Outerwear" loading="lazy" />
+          <div class="category-overlay"></div>
+        </div>
+        <div class="category-label">
+          <span>Outerwear</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <a href="/shop?category=accessories" class="category-card">
+        <div class="category-img-wrap">
+          <img src="https://picsum.photos/seed/catacc/600/750" alt="Accessories" loading="lazy" />
+          <div class="category-overlay"></div>
+        </div>
+        <div class="category-label">
+          <span>Accessories</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <a href="/shop?isSale=true" class="category-card category-sale">
+        <div class="category-img-wrap">
+          <img src="https://picsum.photos/seed/catsale/600/750" alt="Sale" loading="lazy" />
+          <div class="category-overlay"></div>
+        </div>
+        <div class="category-label">
+          <span>Sale</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="section new-arrivals-section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">Just Landed</p>
+          <h2 class="section-title">New Arrivals</h2>
+        </div>
+        <a href="/shop?sort=newest" class="btn btn-outline">View All</a>
+      </div>
+      <div class="product-grid">
+        <% newArrivals.forEach(product => { %>
+        <article class="product-card">
+          <a href="/product/<%= product.id %>" class="product-card-link">
+            <div class="product-card-img">
+              <img src="<%= product.images[0] %>" alt="<%= product.name %>" loading="lazy" class="img-primary" />
+              <% if (product.images[1]) { %>
+              <img src="<%= product.images[1] %>" alt="<%= product.name %> alternate" loading="lazy" class="img-secondary" />
+              <% } %>
+              <div class="product-badges">
+                <% if (product.isNew) { %><span class="badge badge-new">New</span><% } %>
+                <% if (product.isSale) { %><span class="badge badge-sale">Sale</span><% } %>
+              </div>
+              <button class="quick-add" data-id="<%= product.id %>" data-name="<%= product.name %>" data-price="<%= product.price %>" data-image="<%= product.images[0] %>">Quick Add</button>
+            </div>
+            <div class="product-card-info">
+              <p class="product-category"><%= product.category %></p>
+              <h3 class="product-name"><%= product.name %></h3>
+              <div class="product-price">
+                <% if (product.originalPrice) { %>
+                <span class="price-original">$<%= product.originalPrice %></span>
+                <% } %>
+                <span class="price-current<%= product.isSale ? ' price-sale' : '' %>">$<%= product.price %></span>
+              </div>
+            </div>
+          </a>
+          <button class="wishlist-heart" aria-label="Add to wishlist">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Banner -->
+  <section class="editorial-banner">
+    <div class="editorial-img-wrap">
+      <img src="https://picsum.photos/seed/editorial1/1400/600" alt="Editorial" loading="lazy" />
+      <div class="editorial-overlay"></div>
+    </div>
+    <div class="editorial-content">
+      <p class="editorial-eyebrow">The Summer Edit</p>
+      <h2>Light, effortless,<br/><em>entirely yours</em></h2>
+      <a href="/shop" class="btn btn-light">Shop the Edit</a>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="newsletter-text">
+          <p class="section-eyebrow">Stay in the loop</p>
+          <h2>Join the MAISON circle</h2>
+          <p>Early access to new arrivals, exclusive events, and styling notes — direct to your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="newsletter-input-wrap">
+            <input type="email" placeholder="Your email address" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+          <p class="newsletter-disclaimer">By subscribing you agree to our Privacy Policy. Unsubscribe anytime.</p>
+          <div class="newsletter-success" id="newsletterSuccess" style="display:none">
+            <span>✓</span> Thank you for joining us.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press -->
+  <section class="press-section">
+    <div class="container">
+      <p class="press-label">As seen in</p>
+      <div class="press-logos">
+        <span class="press-logo">Vogue</span>
+        <span class="press-logo">Harper's Bazaar</span>
+        <span class="press-logo">Elle</span>
+        <span class="press-logo">Grazia</span>
+        <span class="press-logo">Refinery29</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/home.js"></script>

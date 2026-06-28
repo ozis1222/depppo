@@ -1,0 +1,182 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="shop-page">
+  <div class="shop-banner">
+    <div class="container">
+      <h1 class="shop-title">
+        <% if (query.category) { %>
+          <%= query.category.charAt(0).toUpperCase() + query.category.slice(1) %>
+        <% } else if (query.isSale) { %>
+          Sale
+        <% } else { %>
+          All Pieces
+        <% } %>
+      </h1>
+      <p class="shop-count"><%= total %> items</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="shop-layout">
+      <!-- Sidebar -->
+      <aside class="shop-sidebar">
+        <div class="filter-header">
+          <h3>Filter</h3>
+          <a href="/shop" class="filter-clear">Clear all</a>
+        </div>
+
+        <form class="filter-form" id="filterForm">
+          <!-- Category -->
+          <div class="filter-group">
+            <button type="button" class="filter-toggle" data-target="filterCategory">Category</button>
+            <div class="filter-body open" id="filterCategory">
+              <% ['dresses','tops','outerwear','accessories'].forEach(cat => { %>
+              <label class="filter-option">
+                <input type="radio" name="category" value="<%= cat %>" <%= (query.category === cat) ? 'checked' : '' %> />
+                <span><%= cat.charAt(0).toUpperCase() + cat.slice(1) %></span>
+              </label>
+              <% }) %>
+              <label class="filter-option">
+                <input type="radio" name="category" value="" <%= !query.category ? 'checked' : '' %> />
+                <span>All</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Size -->
+          <div class="filter-group">
+            <button type="button" class="filter-toggle" data-target="filterSize">Size</button>
+            <div class="filter-body open" id="filterSize">
+              <div class="size-swatches">
+                <% ['XS','S','M','L','XL','XXL'].forEach(s => { %>
+                <label class="size-swatch">
+                  <input type="radio" name="size" value="<%= s %>" <%= (query.size === s) ? 'checked' : '' %> />
+                  <span><%= s %></span>
+                </label>
+                <% }) %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Color -->
+          <div class="filter-group">
+            <button type="button" class="filter-toggle" data-target="filterColor">Color</button>
+            <div class="filter-body open" id="filterColor">
+              <div class="color-swatches">
+                <% [
+                  {name:'black', hex:'#1C1C1C'},
+                  {name:'ivory', hex:'#FFFFF0'},
+                  {name:'dusty-rose', hex:'#C9897A'},
+                  {name:'camel', hex:'#C19A6B'},
+                  {name:'sage', hex:'#8FAF8F'},
+                  {name:'navy', hex:'#1B2A4A'},
+                  {name:'white', hex:'#FFFFFF'},
+                  {name:'sand', hex:'#D4B896'}
+                ].forEach(c => { %>
+                <label class="color-swatch-label" title="<%= c.name %>">
+                  <input type="radio" name="color" value="<%= c.name %>" <%= (query.color === c.name) ? 'checked' : '' %> />
+                  <span class="color-dot" style="background:<%= c.hex %>;border-color:<%= c.hex === '#FFFFFF' ? '#ddd' : c.hex %>"></span>
+                </label>
+                <% }) %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Price -->
+          <div class="filter-group">
+            <button type="button" class="filter-toggle" data-target="filterPrice">Price</button>
+            <div class="filter-body open" id="filterPrice">
+              <div class="price-range">
+                <div class="price-labels">
+                  <span id="priceMin">$0</span>
+                  <span id="priceMax">$500</span>
+                </div>
+                <input type="range" id="priceSlider" name="maxPrice" min="0" max="600" value="<%= query.maxPrice || 600 %>" step="10" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full filter-apply">Apply Filters</button>
+        </form>
+      </aside>
+
+      <!-- Product Grid -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <button class="sidebar-toggle-mobile" id="sidebarToggle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="11" y2="18"/></svg>
+            Filters
+          </button>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" name="sort">
+              <option value="newest" <%= (!query.sort || query.sort==='newest') ? 'selected' : '' %>>Newest</option>
+              <option value="price-asc" <%= query.sort==='price-asc' ? 'selected' : '' %>>Price: Low to High</option>
+              <option value="price-desc" <%= query.sort==='price-desc' ? 'selected' : '' %>>Price: High to Low</option>
+              <option value="bestsellers" <%= query.sort==='bestsellers' ? 'selected' : '' %>>Bestsellers</option>
+            </select>
+          </div>
+        </div>
+
+        <% if (products.length === 0) { %>
+        <div class="no-results">
+          <p>No products match your filters.</p>
+          <a href="/shop" class="btn btn-outline">View All</a>
+        </div>
+        <% } else { %>
+        <div class="product-grid">
+          <% products.forEach(product => { %>
+          <article class="product-card">
+            <a href="/product/<%= product.id %>" class="product-card-link">
+              <div class="product-card-img">
+                <img src="<%= product.images[0] %>" alt="<%= product.name %>" loading="lazy" class="img-primary" />
+                <% if (product.images[1]) { %>
+                <img src="<%= product.images[1] %>" alt="<%= product.name %>" loading="lazy" class="img-secondary" />
+                <% } %>
+                <div class="product-badges">
+                  <% if (product.isNew) { %><span class="badge badge-new">New</span><% } %>
+                  <% if (product.isSale) { %><span class="badge badge-sale">Sale</span><% } %>
+                </div>
+                <button class="quick-add" data-id="<%= product.id %>" data-name="<%= product.name %>" data-price="<%= product.price %>" data-image="<%= product.images[0] %>">Quick Add</button>
+              </div>
+              <div class="product-card-info">
+                <p class="product-category"><%= product.category %></p>
+                <h3 class="product-name"><%= product.name %></h3>
+                <div class="product-price">
+                  <% if (product.originalPrice) { %>
+                  <span class="price-original">$<%= product.originalPrice %></span>
+                  <% } %>
+                  <span class="price-current<%= product.isSale ? ' price-sale' : '' %>">$<%= product.price %></span>
+                </div>
+              </div>
+            </a>
+            <button class="wishlist-heart" aria-label="Add to wishlist">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </article>
+          <% }) %>
+        </div>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+        <nav class="pagination">
+          <% if (page > 1) { %>
+          <a href="?<%= new URLSearchParams({...query, page: page-1}).toString() %>" class="page-btn">← Prev</a>
+          <% } %>
+          <% for (let i = 1; i <= totalPages; i++) { %>
+          <a href="?<%= new URLSearchParams({...query, page: i}).toString() %>" class="page-btn <%= i === page ? 'active' : '' %>"><%= i %></a>
+          <% } %>
+          <% if (page < totalPages) { %>
+          <a href="?<%= new URLSearchParams({...query, page: page+1}).toString() %>" class="page-btn">Next →</a>
+          <% } %>
+        </nav>
+        <% } %>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+<script src="/js/shop.js"></script>

@@ -1,0 +1,362 @@
+[
+  {
+    "id": 1,
+    "name": "Silk Slip Dress",
+    "price": 189,
+    "originalPrice": null,
+    "category": "dresses",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["ivory", "black", "dusty-rose"],
+    "images": [
+      "https://picsum.photos/seed/dress1a/600/800",
+      "https://picsum.photos/seed/dress1b/600/800"
+    ],
+    "description": "A fluid silk-touch slip dress with adjustable spaghetti straps. Cut on the bias for a naturally draping silhouette that moves beautifully with the body.",
+    "care": "Hand wash cold. Lay flat to dry. Do not bleach. Iron on low heat.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": true
+  },
+  {
+    "id": 2,
+    "name": "Oversized Linen Blazer",
+    "price": 245,
+    "originalPrice": null,
+    "category": "outerwear",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "colors": ["sand", "charcoal", "white"],
+    "images": [
+      "https://picsum.photos/seed/blazer2a/600/800",
+      "https://picsum.photos/seed/blazer2b/600/800"
+    ],
+    "description": "A relaxed-fit linen blazer with a single-button closure and welt pockets. Slightly oversized shoulders give it an effortlessly chic, borrowed-from-the-boys feel.",
+    "care": "Dry clean recommended. Steam to remove wrinkles.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 3,
+    "name": "Ribbed Bodysuit",
+    "price": 65,
+    "originalPrice": 95,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["cream", "black", "terracotta"],
+    "images": [
+      "https://picsum.photos/seed/bodysuit3a/600/800",
+      "https://picsum.photos/seed/bodysuit3b/600/800"
+    ],
+    "description": "A fine-rib stretch bodysuit with a scoop neckline and snap closure. The perfect base layer — smooth under trousers or styled solo.",
+    "care": "Machine wash cold. Tumble dry low.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": true
+  },
+  {
+    "id": 4,
+    "name": "Wide Leg Trousers",
+    "price": 158,
+    "originalPrice": null,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["camel", "black", "ivory"],
+    "images": [
+      "https://picsum.photos/seed/trousers4a/600/800",
+      "https://picsum.photos/seed/trousers4b/600/800"
+    ],
+    "description": "High-waisted wide-leg trousers in a fluid crepe fabric. A long inseam creates an elongating, editorial silhouette.",
+    "care": "Dry clean only. Store folded.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 5,
+    "name": "Wrap Midi Dress",
+    "price": 135,
+    "originalPrice": 195,
+    "category": "dresses",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "colors": ["dusty-rose", "forest-green", "navy"],
+    "images": [
+      "https://picsum.photos/seed/wrapdress5a/600/800",
+      "https://picsum.photos/seed/wrapdress5b/600/800"
+    ],
+    "description": "A classic wrap midi dress in printed crepe de chine. The V-neckline and tie waist flatter every figure. Fully lined.",
+    "care": "Hand wash cold. Hang to dry.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": true
+  },
+  {
+    "id": 6,
+    "name": "Cashmere Turtleneck",
+    "price": 320,
+    "originalPrice": null,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["oatmeal", "black", "dusty-rose", "slate"],
+    "images": [
+      "https://picsum.photos/seed/cashmere6a/600/800",
+      "https://picsum.photos/seed/cashmere6b/600/800"
+    ],
+    "description": "A luxuriously soft 100% Grade-A cashmere turtleneck. Relaxed fit with dropped shoulders and ribbed cuffs and hem.",
+    "care": "Hand wash cold with wool detergent. Dry flat.",
+    "isNew": false,
+    "isSale": false,
+    "bestseller": true
+  },
+  {
+    "id": 7,
+    "name": "Leather Belt Bag",
+    "price": 215,
+    "originalPrice": null,
+    "category": "accessories",
+    "sizes": ["ONE SIZE"],
+    "colors": ["tan", "black", "cognac"],
+    "images": [
+      "https://picsum.photos/seed/beltbag7a/600/800",
+      "https://picsum.photos/seed/beltbag7b/600/800"
+    ],
+    "description": "A structured leather belt bag with a gold-tone buckle closure. Worn crossbody or at the waist. Interior zip pocket.",
+    "care": "Wipe clean with a dry cloth. Condition leather periodically.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 8,
+    "name": "Broderie Anglaise Blouse",
+    "price": 98,
+    "originalPrice": null,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["white", "ivory"],
+    "images": [
+      "https://picsum.photos/seed/blouse8a/600/800",
+      "https://picsum.photos/seed/blouse8b/600/800"
+    ],
+    "description": "A romantic broderie anglaise blouse with a gathered neckline and flutter sleeves. Cotton poplin with eyelet embroidery throughout.",
+    "care": "Machine wash cold. Iron while damp.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 9,
+    "name": "Merino Cardigan",
+    "price": 178,
+    "originalPrice": 220,
+    "category": "outerwear",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "colors": ["dusty-rose", "sage", "ivory", "navy"],
+    "images": [
+      "https://picsum.photos/seed/cardigan9a/600/800",
+      "https://picsum.photos/seed/cardigan9b/600/800"
+    ],
+    "description": "A fine-knit merino wool cardigan with mother-of-pearl buttons. Cropped length hits at the natural waist. Ribbed throughout.",
+    "care": "Hand wash cold. Dry flat.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": false
+  },
+  {
+    "id": 10,
+    "name": "Linen Mini Skirt",
+    "price": 89,
+    "originalPrice": null,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["sand", "white", "olive"],
+    "images": [
+      "https://picsum.photos/seed/miniskirt10a/600/800",
+      "https://picsum.photos/seed/miniskirt10b/600/800"
+    ],
+    "description": "A tailored linen mini skirt with a hidden side zip and back vent. Worn effortlessly from morning coffee to evening aperitivo.",
+    "care": "Machine wash cold. Iron on medium heat.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 11,
+    "name": "Silk Scarf",
+    "price": 78,
+    "originalPrice": 110,
+    "category": "accessories",
+    "sizes": ["ONE SIZE"],
+    "colors": ["multi", "ivory", "black"],
+    "images": [
+      "https://picsum.photos/seed/scarf11a/600/800",
+      "https://picsum.photos/seed/scarf11b/600/800"
+    ],
+    "description": "A 90cm square silk twill scarf with hand-rolled edges. Wear as a neck scarf, headband, bag accessory or belt.",
+    "care": "Dry clean only. Store rolled, not folded.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": false
+  },
+  {
+    "id": 12,
+    "name": "Asymmetric Hem Dress",
+    "price": 215,
+    "originalPrice": null,
+    "category": "dresses",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["black", "ivory"],
+    "images": [
+      "https://picsum.photos/seed/asymdress12a/600/800",
+      "https://picsum.photos/seed/asymdress12b/600/800"
+    ],
+    "description": "A sculptural dress with an asymmetric draped hem. Crafted from a luxe crepe with a concealed back zip.",
+    "care": "Dry clean only.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 13,
+    "name": "Wool Coat",
+    "price": 485,
+    "originalPrice": null,
+    "category": "outerwear",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["camel", "charcoal", "ivory"],
+    "images": [
+      "https://picsum.photos/seed/woolcoat13a/600/800",
+      "https://picsum.photos/seed/woolcoat13b/600/800"
+    ],
+    "description": "A double-breasted wool-blend coat with statement lapels and a self-tie belt. Fully lined in a silky satin.",
+    "care": "Dry clean only. Store on a padded hanger.",
+    "isNew": false,
+    "isSale": false,
+    "bestseller": true
+  },
+  {
+    "id": 14,
+    "name": "Satin Cami",
+    "price": 72,
+    "originalPrice": 95,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["champagne", "black", "blush", "ivory"],
+    "images": [
+      "https://picsum.photos/seed/cami14a/600/800",
+      "https://picsum.photos/seed/cami14b/600/800"
+    ],
+    "description": "A fluid satin camisole with adjustable straps and a delicate lace trim. Wear tucked in or loose over trousers.",
+    "care": "Hand wash cold. Do not wring.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": false
+  },
+  {
+    "id": 15,
+    "name": "Tortoise Hoop Earrings",
+    "price": 38,
+    "originalPrice": null,
+    "category": "accessories",
+    "sizes": ["ONE SIZE"],
+    "colors": ["tortoise", "black"],
+    "images": [
+      "https://picsum.photos/seed/earrings15a/600/800",
+      "https://picsum.photos/seed/earrings15b/600/800"
+    ],
+    "description": "Oversized hoop earrings in an acetate tortoise shell pattern. Lightweight and comfortable for all-day wear.",
+    "care": "Wipe clean with a soft cloth. Store away from direct sunlight.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 16,
+    "name": "Ruched Mini Dress",
+    "price": 118,
+    "originalPrice": null,
+    "category": "dresses",
+    "sizes": ["XS", "S", "M", "L"],
+    "colors": ["dusty-rose", "black", "terracotta"],
+    "images": [
+      "https://picsum.photos/seed/rucheddress16a/600/800",
+      "https://picsum.photos/seed/rucheddress16b/600/800"
+    ],
+    "description": "A body-skimming mini dress with all-over gathering for a flattering fit. Thin straps and a rounded neckline.",
+    "care": "Machine wash cold. Tumble dry low.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 17,
+    "name": "Trench Coat",
+    "price": 395,
+    "originalPrice": 520,
+    "category": "outerwear",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "colors": ["camel", "black"],
+    "images": [
+      "https://picsum.photos/seed/trench17a/600/800",
+      "https://picsum.photos/seed/trench17b/600/800"
+    ],
+    "description": "The iconic trench, reimagined. Cotton gabardine with a storm flap, epaulettes, and D-ring belt. Knee-length cut.",
+    "care": "Dry clean only. Reproofing recommended every season.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": true
+  },
+  {
+    "id": 18,
+    "name": "Knit Vest",
+    "price": 95,
+    "originalPrice": null,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["oatmeal", "black", "sage"],
+    "images": [
+      "https://picsum.photos/seed/knitvest18a/600/800",
+      "https://picsum.photos/seed/knitvest18b/600/800"
+    ],
+    "description": "A cropped ribbed knit vest with a deep V-neck and relaxed armholes. Layer over a collared shirt or wear alone.",
+    "care": "Hand wash cold. Dry flat.",
+    "isNew": false,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 19,
+    "name": "Gold Chain Necklace",
+    "price": 125,
+    "originalPrice": null,
+    "category": "accessories",
+    "sizes": ["ONE SIZE"],
+    "colors": ["gold"],
+    "images": [
+      "https://picsum.photos/seed/necklace19a/600/800",
+      "https://picsum.photos/seed/necklace19b/600/800"
+    ],
+    "description": "A chunky 18k gold-plated brass chain necklace. 45cm length with a lobster clasp. Waterproof and tarnish-resistant.",
+    "care": "Wipe clean with a dry cloth. Store in the provided pouch.",
+    "isNew": true,
+    "isSale": false,
+    "bestseller": false
+  },
+  {
+    "id": 20,
+    "name": "Pleated Midi Skirt",
+    "price": 145,
+    "originalPrice": 185,
+    "category": "tops",
+    "sizes": ["XS", "S", "M", "L", "XL"],
+    "colors": ["dusty-rose", "sage", "black", "ivory"],
+    "images": [
+      "https://picsum.photos/seed/pleatskirt20a/600/800",
+      "https://picsum.photos/seed/pleatskirt20b/600/800"
+    ],
+    "description": "A fluid pleated midi skirt in a lightweight satin-back crepe. Elasticated waist for comfort. Moves beautifully.",
+    "care": "Hand wash cold or dry clean.",
+    "isNew": false,
+    "isSale": true,
+    "bestseller": false
+  }
+]
